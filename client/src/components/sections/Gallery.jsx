@@ -1,9 +1,6 @@
-import { motion } from "framer-motion";
 
 import GalleryCard from "../cards/GalleryCard";
-
 import { galleryImages } from "../../data/gallery";
-
 import SectionWatermark from "../common/SectionWatermark";
 
 const Gallery = () => {
@@ -21,8 +18,6 @@ const Gallery = () => {
         dark:from-slate-950
         dark:via-slate-900
         dark:to-slate-950
-        transition-colors
-        duration-300
       "
     >
       {/* ================= WATERMARKS ================= */}
@@ -43,29 +38,12 @@ const Gallery = () => {
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
         {/* ================= DIVIDER ================= */}
-        <motion.div
-          initial={{
-            opacity: 0,
-            scaleX: 0,
-          }}
-          whileInView={{
-            opacity: 1,
-            scaleX: 1,
-          }}
-          viewport={{
-            once: true,
-            amount: 0.2,
-          }}
-          transition={{
-            duration: 1,
-            ease: [0.22, 1, 0.36, 1],
-          }}
+        <div
           className="
             mx-auto
             mb-12
             h-px
             max-w-5xl
-            origin-center
             bg-gradient-to-r
             from-transparent
             via-emerald-200
@@ -75,25 +53,7 @@ const Gallery = () => {
         />
 
         {/* ================= HEADING ================= */}
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 50,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-            amount: 0.2,
-          }}
-          transition={{
-            duration: 1,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="mb-14 text-center"
-        >
+        <div className="mb-14 text-center">
           <h2
             className="
               text-4xl
@@ -149,7 +109,7 @@ const Gallery = () => {
             </span>
             .
           </p>
-        </motion.div>
+        </div>
 
         {/* ================= GALLERY ================= */}
         <div
@@ -161,29 +121,10 @@ const Gallery = () => {
             lg:grid-cols-4
           "
         >
-          {galleryImages.map((item, index) => (
-            <motion.div
-              key={item.id}
-              initial={{
-                opacity: 0,
-                y: 60,
-              }}
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              viewport={{
-                once: true,
-                amount: 0.12,
-              }}
-              transition={{
-                duration: 1,
-                delay: index * 0.12,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
+          {galleryImages.map((item) => (
+            <div key={item.id}>
               <GalleryCard {...item} />
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>

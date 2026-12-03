@@ -1,5 +1,5 @@
+
 import { ArrowRight } from "lucide-react";
-import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import CourseQuizBanner from "./CourseQuizBanner";
 import SectionWatermark from "../common/SectionWatermark";
@@ -21,15 +21,12 @@ const Hero = () => {
         via-white
         to-white
         text-slate-900
-        transition-colors
-        duration-300
         dark:from-slate-950
         dark:via-slate-900
         dark:to-slate-950
         dark:text-white
       "
     >
-      {/* Watermarks */}
       <SectionWatermark
         icons={[
           "Sparkles",
@@ -91,23 +88,9 @@ const Hero = () => {
           "
         >
           {/* Left Side */}
-          <motion.div
-            initial={{ opacity: 0, y: 70 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 1.1,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-          >
+          <div>
             {/* Badge */}
-            <motion.div
-              initial={{ opacity: 0, y: 25 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.8,
-                delay: 0.15,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+            <div
               className="
                 inline-flex
                 items-center
@@ -134,17 +117,10 @@ const Hero = () => {
               >
                 LEARN • BUILD • GROW
               </span>
-            </motion.div>
+            </div>
 
             {/* Heading */}
-            <motion.h1
-              initial={{ opacity: 0, y: 45 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 1,
-                delay: 0.25,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+            <h1
               className="
                 mt-8
                 text-5xl
@@ -172,17 +148,10 @@ const Hero = () => {
               >
                 Professional IT Careers.
               </span>
-            </motion.h1>
+            </h1>
 
             {/* Description */}
-            <motion.p
-              initial={{ opacity: 0, y: 35 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.9,
-                delay: 0.4,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+            <p
               className="
                 mt-8
                 max-w-xl
@@ -196,19 +165,10 @@ const Hero = () => {
               gain practical skills and accelerate your career
               through professional training, internships,
               software development and placement assistance.
-            </motion.p>
+            </p>
 
             {/* Button */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{
-                duration: 0.9,
-                delay: 0.55,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-              className="mt-10"
-            >
+            <div className="mt-10">
               <button
                 type="button"
                 onClick={handleExplorePrograms}
@@ -225,11 +185,6 @@ const Hero = () => {
                   font-semibold
                   text-white
                   shadow-xl
-                  transition-all
-                  duration-300
-                  hover:-translate-y-1
-                  hover:scale-105
-                  hover:shadow-emerald-500/30
                 "
               >
                 <span className="flex items-center gap-2">
@@ -237,18 +192,11 @@ const Hero = () => {
                   <ArrowRight size={18} />
                 </span>
               </button>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
 
           {/* Right Side */}
-          <motion.div
-            initial={{ opacity: 0, y: 90 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              duration: 1.2,
-              delay: 0.2,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+          <div
             className="
               relative
               flex
@@ -275,7 +223,7 @@ const Hero = () => {
             <div className="relative z-10 w-full max-w-[560px]">
               <CourseQuizBanner />
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

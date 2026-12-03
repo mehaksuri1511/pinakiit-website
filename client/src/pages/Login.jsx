@@ -12,7 +12,7 @@ import {
 
 import { loginUser } from "../API/authService.js";
 import { useAuth } from "../context/AuthContext.jsx";
-import logo from "../assets/images/pinaki-logo.jpeg.png";
+import logo from "../assets/images/pinaki-logo.webp";
 
 const Login = () => {
   const navigate = useNavigate();

@@ -12,7 +12,7 @@ import {
   GraduationCap,
 } from "lucide-react";
 
-import logo from "../../assets/images/pinaki-logo.jpeg.png";
+import logo from "../../assets/images/pinaki-logo.webp";
 import MegaMenu from "./MegaMenu";
 
 import { useAuth } from "../../context/AuthContext.jsx";

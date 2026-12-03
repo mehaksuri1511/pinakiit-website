@@ -1,5 +1,5 @@
+
 import { useState } from "react";
-import { motion } from "framer-motion";
 
 import {
   ChevronLeft,
@@ -115,8 +115,6 @@ const GoogleReviews = () => {
         relative
         overflow-hidden
         py-24
-        transition-colors
-        duration-300
         bg-gradient-to-b
         from-emerald-50
         via-white
@@ -126,10 +124,7 @@ const GoogleReviews = () => {
         dark:to-slate-950
       "
     >
-      {/* =========================================================
-          SECTION WATERMARKS
-      ========================================================= */}
-
+      {/* Section Watermarks */}
       <SectionWatermark
         icons={[
           "Quote",
@@ -145,10 +140,7 @@ const GoogleReviews = () => {
         intensity="strong"
       />
 
-      {/* =========================================================
-          BACKGROUND GLOWS
-      ========================================================= */}
-
+      {/* Background Glows */}
       <div
         className="
           pointer-events-none
@@ -180,29 +172,9 @@ const GoogleReviews = () => {
       />
 
       <div className="relative z-10 mx-auto max-w-7xl px-6">
-        {/* =======================================================
-            HEADING
-        ======================================================= */}
 
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 50,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-            amount: 0.2,
-          }}
-          transition={{
-            duration: 1,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="mb-16 text-center"
-        >
+        {/* Heading */}
+        <div className="mb-16 text-center">
           <p
             className="
               text-sm
@@ -228,7 +200,6 @@ const GoogleReviews = () => {
             "
           >
             What Our{" "}
-
             <span
               className="
                 bg-gradient-to-r
@@ -241,7 +212,6 @@ const GoogleReviews = () => {
             >
               Community
             </span>{" "}
-
             Says
           </h2>
 
@@ -259,12 +229,9 @@ const GoogleReviews = () => {
             Real experiences from students, professionals and
             learners who have been part of the Pinaki IT journey.
           </p>
-        </motion.div>
+        </div>
 
-        {/* =======================================================
-            MAIN CONTENT
-        ======================================================= */}
-
+        {/* Main Content */}
         <div
           className="
             grid
@@ -273,28 +240,9 @@ const GoogleReviews = () => {
             lg:grid-cols-[1.05fr_0.95fr]
           "
         >
-          {/* =====================================================
-              LEFT — COMMUNITY VISUAL
-          ===================================================== */}
 
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 65,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{
-              once: true,
-              amount: 0.15,
-            }}
-            transition={{
-              duration: 1,
-              delay: 0.1,
-              ease: [0.22, 1, 0.36, 1],
-            }}
+          {/* Left - Community Visual */}
+          <div
             className="
               relative
               flex
@@ -304,8 +252,7 @@ const GoogleReviews = () => {
               overflow-visible
             "
           >
-            {/* Large ambient glow */}
-
+            {/* Ambient Glow */}
             <div
               className="
                 absolute
@@ -318,10 +265,7 @@ const GoogleReviews = () => {
               "
             />
 
-            {/* =================================================
-                GLOBE
-            ================================================= */}
-
+            {/* Globe */}
             <div
               className="
                 relative
@@ -341,8 +285,7 @@ const GoogleReviews = () => {
                 dark:shadow-[0_0_120px_rgba(16,185,129,0.08)]
               "
             >
-              {/* Outer globe ring */}
-
+              {/* Outer Ring */}
               <div
                 className="
                   absolute
@@ -354,8 +297,7 @@ const GoogleReviews = () => {
                 "
               />
 
-              {/* Inner globe ring */}
-
+              {/* Inner Ring */}
               <div
                 className="
                   absolute
@@ -368,10 +310,7 @@ const GoogleReviews = () => {
                 "
               />
 
-              {/* =================================================
-                  VERTICAL LONGITUDE LINES
-              ================================================= */}
-
+              {/* Vertical Longitude Lines */}
               <div
                 className="
                   absolute
@@ -402,10 +341,7 @@ const GoogleReviews = () => {
                 "
               />
 
-              {/* =================================================
-                  HORIZONTAL LATITUDE LINES
-              ================================================= */}
-
+              {/* Horizontal Latitude Lines */}
               <div
                 className="
                   absolute
@@ -436,8 +372,7 @@ const GoogleReviews = () => {
                 "
               />
 
-              {/* Diagonal latitude */}
-
+              {/* Diagonal Latitude Lines */}
               <div
                 className="
                   absolute
@@ -472,10 +407,7 @@ const GoogleReviews = () => {
                 "
               />
 
-              {/* =================================================
-                  CENTER
-              ================================================= */}
-
+              {/* Globe Center */}
               <div
                 className="
                   absolute
@@ -533,32 +465,10 @@ const GoogleReviews = () => {
               </div>
             </div>
 
-            {/* =================================================
-                FLOATING AVATARS
-            ================================================= */}
-
+            {/* Floating Avatars */}
             {avatarStyles.map((style, index) => (
-              <motion.div
+              <div
                 key={index}
-                initial={{
-                  opacity: 0,
-                  y: 35,
-                  scale: 0.85,
-                }}
-                whileInView={{
-                  opacity: 1,
-                  y: 0,
-                  scale: 1,
-                }}
-                viewport={{
-                  once: true,
-                  amount: 0.15,
-                }}
-                transition={{
-                  duration: 0.8,
-                  delay: 0.35 + index * 0.08,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
                 className={`
                   absolute
                   ${style.position}
@@ -570,11 +480,6 @@ const GoogleReviews = () => {
                   bg-white
                   p-1
                   shadow-[0_15px_40px_rgba(15,23,42,0.18)]
-                  transition-all
-                  duration-500
-                  hover:z-30
-                  hover:scale-110
-                  hover:-translate-y-2
                   dark:bg-slate-900
                   dark:shadow-[0_15px_40px_rgba(0,0,0,0.45)]
                 `}
@@ -582,6 +487,7 @@ const GoogleReviews = () => {
                 <img
                   src={avatars[index]}
                   alt="Community member"
+                  loading="lazy"
                   className="
                     h-full
                     w-full
@@ -589,13 +495,10 @@ const GoogleReviews = () => {
                     object-cover
                   "
                 />
-              </motion.div>
+              </div>
             ))}
 
-            {/* =================================================
-                DECORATIVE FLOATING DOTS
-            ================================================= */}
-
+            {/* Decorative Dots */}
             <div
               className="
                 absolute
@@ -645,32 +548,10 @@ const GoogleReviews = () => {
                 bg-pink-400/70
               "
             />
-          </motion.div>
+          </div>
 
-          {/* =====================================================
-              RIGHT — GOOGLE REVIEWS
-          ===================================================== */}
-
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 65,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{
-              once: true,
-              amount: 0.15,
-            }}
-            transition={{
-              duration: 1,
-              delay: 0.2,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="relative"
-          >
+          {/* Right - Google Reviews */}
+          <div className="relative">
             <div
               className="
                 rounded-[32px]
@@ -679,17 +560,12 @@ const GoogleReviews = () => {
                 bg-white
                 p-8
                 shadow-[0_25px_70px_rgba(15,23,42,0.10)]
-                transition-all
-                duration-300
                 dark:border-slate-800
                 dark:bg-slate-900
                 dark:shadow-[0_25px_70px_rgba(0,0,0,0.30)]
               "
             >
-              {/* =================================================
-                  GOOGLE HEADER
-              ================================================= */}
-
+              {/* Google Header */}
               <div className="flex items-center justify-between">
                 <div>
                   <div className="text-3xl font-bold tracking-tight">
@@ -739,10 +615,7 @@ const GoogleReviews = () => {
                 </div>
               </div>
 
-              {/* =================================================
-                  REVIEW DIVIDER
-              ================================================= */}
-
+              {/* Review Divider */}
               <div
                 className="
                   my-7
@@ -752,32 +625,15 @@ const GoogleReviews = () => {
                 "
               />
 
-              {/* =================================================
-                  REVIEW CARD
-              ================================================= */}
-
-              <motion.div
+              {/* Review Card */}
+              <div
                 key={current}
-                initial={{
-                  opacity: 0,
-                  y: 25,
-                }}
-                animate={{
-                  opacity: 1,
-                  y: 0,
-                }}
-                transition={{
-                  duration: 0.65,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
                 className="
                   relative
                   min-h-[280px]
                   rounded-2xl
                   bg-slate-50
                   p-7
-                  transition-colors
-                  duration-300
                   dark:bg-slate-950
                 "
               >
@@ -827,14 +683,12 @@ const GoogleReviews = () => {
                   </div>
 
                   {/* Google G */}
-
                   <div className="text-2xl font-bold">
                     <span className="text-[#4285F4]">G</span>
                   </div>
                 </div>
 
                 {/* Stars */}
-
                 <div className="mt-5 flex gap-1">
                   {[...Array(review.rating)].map((_, index) => (
                     <Star
@@ -846,8 +700,7 @@ const GoogleReviews = () => {
                   ))}
                 </div>
 
-                {/* Review */}
-
+                {/* Review Text */}
                 <p
                   className="
                     mt-5
@@ -860,8 +713,7 @@ const GoogleReviews = () => {
                   "{review.review}"
                 </p>
 
-                {/* Decorative quote */}
-
+                {/* Decorative Quote */}
                 <Quote
                   size={46}
                   className="
@@ -872,26 +724,22 @@ const GoogleReviews = () => {
                     dark:text-emerald-900
                   "
                 />
-              </motion.div>
+              </div>
 
-              {/* =================================================
-                  NAVIGATION
-              ================================================= */}
-
+              {/* Navigation */}
               <div className="mt-6 flex items-center justify-between">
-                {/* Indicators */}
 
+                {/* Indicators */}
                 <div className="flex gap-2">
                   {reviews.map((_, index) => (
                     <button
                       key={index}
                       onClick={() => setCurrent(index)}
                       aria-label={`Go to review ${index + 1}`}
+                      aria-current={current === index ? "true" : undefined}
                       className={`
                         h-2
                         rounded-full
-                        transition-all
-                        duration-300
                         ${
                           current === index
                             ? "w-8 bg-emerald-500"
@@ -903,7 +751,6 @@ const GoogleReviews = () => {
                 </div>
 
                 {/* Arrows */}
-
                 <div className="flex gap-3">
                   <button
                     onClick={previousReview}
@@ -920,9 +767,6 @@ const GoogleReviews = () => {
                       bg-white
                       text-slate-700
                       shadow-sm
-                      transition-all
-                      duration-300
-                      hover:-translate-x-1
                       hover:border-emerald-500
                       hover:text-emerald-600
                       dark:border-slate-700
@@ -948,9 +792,6 @@ const GoogleReviews = () => {
                       bg-white
                       text-slate-700
                       shadow-sm
-                      transition-all
-                      duration-300
-                      hover:translate-x-1
                       hover:border-emerald-500
                       hover:text-emerald-600
                       dark:border-slate-700
@@ -963,10 +804,7 @@ const GoogleReviews = () => {
                 </div>
               </div>
 
-              {/* =================================================
-                  CTA — RATE PINAKI IT HUB
-              ================================================= */}
-
+              {/* Rate Us CTA */}
               <div
                 className="
                   mt-8
@@ -1005,11 +843,7 @@ const GoogleReviews = () => {
                     text-white
                     shadow-lg
                     shadow-emerald-500/20
-                    transition-all
-                    duration-300
-                    hover:-translate-y-0.5
                     hover:bg-emerald-700
-                    hover:shadow-emerald-500/30
                     dark:bg-emerald-500
                     dark:hover:bg-emerald-400
                     dark:hover:text-slate-950
@@ -1019,7 +853,7 @@ const GoogleReviews = () => {
                 </a>
               </div>
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </section>

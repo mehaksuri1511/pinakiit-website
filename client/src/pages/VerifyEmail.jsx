@@ -11,7 +11,7 @@ import {
 } from "lucide-react";
 
 import { verifyEmail } from "../API/authService.js";
-import logo from "../assets/images/pinaki-logo.jpeg.png";
+import logo from "../assets/images/pinaki-logo.webp";
 
 const VerifyEmail = () => {
   const navigate = useNavigate();

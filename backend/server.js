@@ -21,6 +21,7 @@ app.use(cors({
     "https://pinakiithub.com",
     "https://www.pinakiithub.com",
     "http://localhost:5173",
+    "http://localhost:4173",
   ],
   credentials: true
 }));

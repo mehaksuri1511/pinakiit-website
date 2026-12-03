@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 
 import { features } from "../../data/features";
 import SectionWatermark from "../common/SectionWatermark";
@@ -13,11 +12,8 @@ const FeatureStrip = () => {
         py-12
         bg-white
         dark:bg-slate-950
-        transition-colors
-        duration-300
       "
     >
-      {/* Background effect */}
       <SectionWatermark
         icons={[
           "Sparkles",
@@ -58,7 +54,6 @@ const FeatureStrip = () => {
               <FeatureItem
                 key={item.id || item.title || index}
                 item={item}
-                index={index}
               />
             ))}
           </div>
@@ -68,26 +63,9 @@ const FeatureStrip = () => {
   );
 };
 
-const FeatureItem = ({ item, index }) => {
+const FeatureItem = ({ item }) => {
   return (
-    <motion.div
-      initial={{
-        opacity: 0,
-        y: 45,
-      }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-      }}
-      viewport={{
-        once: true,
-        amount: 0.2,
-      }}
-      transition={{
-        duration: 0.9,
-        delay: index * 0.12,
-        ease: [0.22, 1, 0.36, 1],
-      }}
+    <div
       className="
         group
         relative
@@ -95,24 +73,17 @@ const FeatureItem = ({ item, index }) => {
         border-emerald-100/70
         bg-emerald-50/30
         text-center
-        transition-all
-        duration-500
         hover:z-20
         hover:bg-emerald-100/70
-        hover:shadow-[inset_0_0_35px_rgba(16,185,129,0.08)]
         dark:border-emerald-900/40
         dark:bg-emerald-950/20
         dark:hover:bg-emerald-900/35
-        dark:hover:shadow-[inset_0_0_35px_rgba(16,185,129,0.08)]
         lg:border-b-0
         lg:border-r
         lg:last:border-r-0
       "
     >
-      {/* =====================================================
-          MAIN FEATURE AREA
-      ====================================================== */}
-
+      {/* Main Feature Area */}
       <div
         className="
           flex
@@ -125,7 +96,6 @@ const FeatureItem = ({ item, index }) => {
         "
       >
         {/* Icon */}
-
         <div
           className="
             mb-5
@@ -139,42 +109,28 @@ const FeatureItem = ({ item, index }) => {
             border-emerald-100
             bg-emerald-50
             shadow-sm
-            transition-all
-            duration-500
-            group-hover:scale-110
             group-hover:border-emerald-200
             group-hover:bg-white
-            group-hover:shadow-[0_8px_25px_rgba(16,185,129,0.14)]
             dark:border-emerald-900/50
             dark:bg-emerald-950/40
             dark:group-hover:border-emerald-700
             dark:group-hover:bg-emerald-900/50
-            dark:group-hover:shadow-[0_8px_25px_rgba(16,185,129,0.15)]
           "
         >
           <img
             src={item.icon}
             alt={item.title}
-            className="
-              h-12
-              w-12
-              object-contain
-              transition-transform
-              duration-500
-              group-hover:scale-105
-            "
+            className="h-12 w-12 object-contain"
+            loading="lazy"
           />
         </div>
 
         {/* Title */}
-
         <h3
           className="
             text-2xl
             font-bold
             text-slate-900
-            transition-colors
-            duration-300
             group-hover:text-emerald-700
             dark:text-white
             dark:group-hover:text-emerald-400
@@ -184,13 +140,10 @@ const FeatureItem = ({ item, index }) => {
         </h3>
 
         {/* Subtitle */}
-
         <p
           className="
             mt-2
             text-slate-600
-            transition-colors
-            duration-300
             group-hover:text-slate-700
             dark:text-slate-400
             dark:group-hover:text-slate-300
@@ -199,40 +152,27 @@ const FeatureItem = ({ item, index }) => {
           {item.subtitle}
         </p>
 
-        {/* Small hover indicator */}
-
+        {/* Hover Indicator */}
         <div
           className="
             mt-5
             h-1
             w-8
-            origin-center
-            scale-x-0
             rounded-full
             bg-gradient-to-r
             from-emerald-500
             to-teal-400
             opacity-0
-            transition-all
-            duration-500
-            group-hover:scale-x-100
             group-hover:opacity-100
           "
         />
       </div>
 
-      {/* =====================================================
-          EXPANDING DESCRIPTION
-          Grows from bottom of the same box
-      ====================================================== */}
-
+      {/* Expanding Description */}
       <div
         className="
           grid
           grid-rows-[0fr]
-          transition-[grid-template-rows]
-          duration-500
-          ease-[cubic-bezier(0.22,1,0.36,1)]
           group-hover:grid-rows-[1fr]
         "
       >
@@ -253,13 +193,6 @@ const FeatureItem = ({ item, index }) => {
                 text-sm
                 leading-6
                 text-slate-600
-                opacity-0
-                translate-y-[-8px]
-                transition-all
-                duration-500
-                delay-75
-                group-hover:translate-y-0
-                group-hover:opacity-100
                 dark:text-slate-300
               "
             >
@@ -269,10 +202,7 @@ const FeatureItem = ({ item, index }) => {
         </div>
       </div>
 
-      {/* =====================================================
-          BOTTOM GRADIENT LINE
-      ====================================================== */}
-
+      {/* Bottom Gradient Line */}
       <div
         className="
           absolute
@@ -285,12 +215,10 @@ const FeatureItem = ({ item, index }) => {
           from-emerald-500
           via-green-400
           to-teal-400
-          transition-all
-          duration-500
           group-hover:w-full
         "
       />
-    </motion.div>
+    </div>
   );
 };
 

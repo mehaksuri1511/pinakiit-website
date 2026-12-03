@@ -10,7 +10,7 @@ import {
 import { FaXTwitter, FaLinkedinIn, FaInstagram, FaFacebookF, FaYoutube } from "react-icons/fa6";
 
 import { useNavigate } from "react-router-dom";
-import logo from "../../assets/images/pinaki-logo.jpeg.png";
+import logo from "../../assets/images/pinaki-logo.webp";
 
 const Footer = () => {
   const navigate = useNavigate();

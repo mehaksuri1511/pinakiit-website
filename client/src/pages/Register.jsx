@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 
 import { registerUser } from "../API/authService.js";
-import logo from "../assets/images/pinaki-logo.jpeg.png";
+import logo from "../assets/images/pinaki-logo.webp";
 
 const Register = () => {
   const navigate = useNavigate();

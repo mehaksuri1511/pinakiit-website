@@ -1,4 +1,3 @@
-import { motion } from "framer-motion";
 
 import {
   GraduationCap,
@@ -49,11 +48,9 @@ const TrustedBy = () => {
         dark:to-slate-900
         pt-24
         pb-10
-        transition-colors
-        duration-300
       "
     >
-      {/* ================= WATERMARKS ================= */}
+      {/* Watermarks */}
       <SectionWatermark
         icons={[
           "Building2",
@@ -69,30 +66,11 @@ const TrustedBy = () => {
         intensity="strong"
       />
 
-      {/* ================= CONTENT ================= */}
+      {/* Content */}
       <div className="relative z-10 mx-auto max-w-7xl px-6">
-        {/* ================================================= */}
-        {/* HEADING */}
-        {/* ================================================= */}
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 45,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-            amount: 0.2,
-          }}
-          transition={{
-            duration: 1,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="text-center"
-        >
+
+        {/* Heading */}
+        <div className="text-center">
           <h2
             className="
               text-4xl
@@ -135,93 +113,51 @@ const TrustedBy = () => {
               leading-8
               text-slate-600
               dark:text-slate-300
-              transition-colors
-              duration-300
             "
           >
             Empowering students with future-ready skills while helping
             organizations accelerate digital transformation through innovative
             IT solutions.
           </p>
-        </motion.div>
+        </div>
 
-        {/* ================================================= */}
-{/* STATS */}
-{/* ================================================= */}
-
-<div
-  className="
-    mx-auto
-    mt-14
-    grid
-    max-w-6xl
-    gap-8
-    md:grid-cols-2
-    xl:grid-cols-4
-    place-items-center
-  "
->
-  {stats.map((stat, index) => (
-    <motion.div
-      key={stat.label}
-      initial={{
-        opacity: 0,
-        y: 55,
-      }}
-      whileInView={{
-        opacity: 1,
-        y: 0,
-      }}
-      viewport={{
-        once: true,
-        amount: 0.15,
-      }}
-      transition={{
-        duration: 0.95,
-        delay: index * 0.12,
-        ease: [0.22, 1, 0.36, 1],
-      }}
-      className="
-        flex
-        w-full
-        justify-center
-        text-center
-      "
-    >
-      <StatsCard
-        icon={stat.icon}
-        value={stat.value}
-        label={stat.label}
-      />
-    </motion.div>
-  ))}
-</div>
-
-        {/* ================================================= */}
-        {/* LOGO SLIDER */}
-        {/* ================================================= */}
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: 55,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-            amount: 0.15,
-          }}
-          transition={{
-            duration: 1,
-            delay: 0.15,
-            ease: [0.22, 1, 0.36, 1],
-          }}
-          className="mt-16"
+        {/* Stats */}
+        <div
+          className="
+            mx-auto
+            mt-14
+            grid
+            max-w-6xl
+            gap-8
+            md:grid-cols-2
+            xl:grid-cols-4
+            place-items-center
+          "
         >
+          {stats.map((stat) => (
+            <div
+              key={stat.label}
+              className="
+                flex
+                w-full
+                justify-center
+                text-center
+              "
+            >
+              <StatsCard
+                icon={stat.icon}
+                value={stat.value}
+                label={stat.label}
+              />
+            </div>
+          ))}
+        </div>
+
+        {/* Logo Slider */}
+        <div className="mt-16">
           <LogoSlider />
-        </motion.div>
+        </div>
+
       </div>
     </section>
   );

@@ -19,7 +19,8 @@ const app = express();
 app.use(cors({
   origin: [
     "https://pinakiithub.com",
-    "https://www.pinakiithub.com"
+    "https://www.pinakiithub.com",
+    "http://localhost:5173",
   ],
   credentials: true
 }));

@@ -1,48 +1,205 @@
-import { useMemo, useState } from "react";
-import { BookOpen, Search, Sparkles, ArrowRight } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import {
+  BookOpen,
+  Search,
+  Sparkles,
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+} from "lucide-react";
 
-import blogs from "../../data/allBlogs";
 import BlogCard from "./BlogCard";
+import {
+  getBlogPosts,
+  getBlogCategories,
+} from "../../API/blogService.js";
+
+const POSTS_PER_PAGE = 9;
+
+const formatDate = (dateValue) => {
+  if (!dateValue) return "";
+
+  const date = new Date(dateValue);
+
+  if (Number.isNaN(date.getTime())) return "";
+
+  return date.toLocaleDateString("en-IN", {
+    month: "long",
+    year: "numeric",
+  });
+};
 
 const BlogGrid = () => {
   const [activeCategory, setActiveCategory] = useState("All");
   const [search, setSearch] = useState("");
 
-  const categories = useMemo(() => {
-    const uniqueCategories = [
-      ...new Set(
-        blogs
-          .map((blog) => blog.category)
-          .filter(Boolean)
-      ),
-    ];
+  const [posts, setPosts] = useState([]);
+  const [categories, setCategories] = useState([]);
 
-    return ["All", ...uniqueCategories];
+  const [pagination, setPagination] = useState({
+    page: 1,
+    limit: POSTS_PER_PAGE,
+    total: 0,
+    total_pages: 0,
+    has_next_page: false,
+    has_previous_page: false,
+  });
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // Fetch categories from the backend.
+  useEffect(() => {
+    let isMounted = true;
+
+    const fetchCategories = async () => {
+      try {
+        const result = await getBlogCategories();
+
+        if (isMounted) {
+          setCategories(Array.isArray(result) ? result : []);
+        }
+      } catch (err) {
+        console.error("Failed to fetch blog categories:", err);
+      }
+    };
+
+    fetchCategories();
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
-  const filteredBlogs = useMemo(() => {
-    const query = search.trim().toLowerCase();
+  // Fetch posts whenever the page, search or category changes.
+  useEffect(() => {
+    let isMounted = true;
 
-    return blogs.filter((blog) => {
-      const matchesCategory =
-        activeCategory === "All" ||
-        blog.category === activeCategory;
+    const fetchPosts = async () => {
+      try {
+        setLoading(true);
+        setError("");
 
-      const matchesSearch =
-        !query ||
-        String(blog.title || "")
-          .toLowerCase()
-          .includes(query) ||
-        String(blog.description || "")
-          .toLowerCase()
-          .includes(query) ||
-        String(blog.category || "")
-          .toLowerCase()
-          .includes(query);
+        const result = await getBlogPosts({
+          page: pagination.page,
+          limit: POSTS_PER_PAGE,
+          search,
+          category:
+            activeCategory === "All" ? "" : activeCategory,
+        });
 
-      return matchesCategory && matchesSearch;
-    });
-  }, [activeCategory, search]);
+        if (!isMounted) return;
+
+        setPosts(Array.isArray(result?.posts) ? result.posts : []);
+
+        setPagination(
+          result?.pagination || {
+            page: 1,
+            limit: POSTS_PER_PAGE,
+            total: 0,
+            total_pages: 0,
+            has_next_page: false,
+            has_previous_page: false,
+          }
+        );
+      } catch (err) {
+        console.error("Failed to fetch blog posts:", err);
+
+        if (isMounted) {
+          setPosts([]);
+          setError(
+            err.response?.data?.message ||
+              "Unable to load articles. Please try again."
+          );
+        }
+      } finally {
+        if (isMounted) {
+          setLoading(false);
+        }
+      }
+    };
+
+    fetchPosts();
+
+    return () => {
+      isMounted = false;
+    };
+  }, [pagination.page, activeCategory, search]);
+
+  // Convert backend post fields into the format BlogCard already uses.
+  const formattedBlogs = useMemo(() => {
+    return posts.map((post) => ({
+      id: post.id,
+      slug: post.slug,
+      title: post.title || "",
+      description: post.excerpt || "",
+      image: post.featured_image || "",
+      category: post.categories?.[0]?.name || "Technology",
+      date: formatDate(post.published_at),
+      read: "",
+    }));
+  }, [posts]);
+
+  const totalArticles = pagination.total || 0;
+  const totalPages = pagination.total_pages || 0;
+
+  const handleCategoryChange = (categorySlug) => {
+    setActiveCategory(categorySlug);
+
+    // Start from the first page when changing category.
+    setPagination((previous) => ({
+      ...previous,
+      page: 1,
+    }));
+  };
+
+  const handleSearchChange = (event) => {
+    setSearch(event.target.value);
+
+    // Start from the first page when searching.
+    setPagination((previous) => ({
+      ...previous,
+      page: 1,
+    }));
+  };
+
+  const clearFilters = () => {
+    setActiveCategory("All");
+    setSearch("");
+
+    setPagination((previous) => ({
+      ...previous,
+      page: 1,
+    }));
+  };
+
+  const goToPreviousPage = () => {
+    if (pagination.has_previous_page) {
+      setPagination((previous) => ({
+        ...previous,
+        page: previous.page - 1,
+      }));
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  const goToNextPage = () => {
+    if (pagination.has_next_page) {
+      setPagination((previous) => ({
+        ...previous,
+        page: previous.page + 1,
+      }));
+
+      window.scrollTo({
+        top: 0,
+        behavior: "smooth",
+      });
+    }
+  };
 
   return (
     <section
@@ -219,7 +376,7 @@ const BlogGrid = () => {
                   dark:text-white
                 "
               >
-                {blogs.length}+
+                {totalArticles}+
               </p>
 
               <p
@@ -267,14 +424,36 @@ const BlogGrid = () => {
               gap-2
             "
           >
+            <button
+              key="all"
+              type="button"
+              onClick={() => handleCategoryChange("All")}
+              className={`
+                rounded-full
+                px-4
+                py-2.5
+                text-xs
+                font-bold
+                transition-all
+                duration-300
+                ${
+                  activeCategory === "All"
+                    ? "bg-emerald-600 text-white shadow-md shadow-emerald-600/20"
+                    : "border border-slate-200 bg-slate-50 text-slate-600 hover:border-emerald-200 hover:bg-emerald-50 hover:text-emerald-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400 dark:hover:border-emerald-500/30 dark:hover:bg-emerald-950/30 dark:hover:text-emerald-400"
+                }
+              `}
+            >
+              All
+            </button>
+
             {categories.map((category) => {
-              const isActive = activeCategory === category;
+              const isActive = activeCategory === category.slug;
 
               return (
                 <button
-                  key={category}
+                  key={category.id || category.slug}
                   type="button"
-                  onClick={() => setActiveCategory(category)}
+                  onClick={() => handleCategoryChange(category.slug)}
                   className={`
                     rounded-full
                     px-4
@@ -290,7 +469,7 @@ const BlogGrid = () => {
                     }
                   `}
                 >
-                  {category}
+                  {category.name}
                 </button>
               );
             })}
@@ -313,7 +492,7 @@ const BlogGrid = () => {
             <input
               type="text"
               value={search}
-              onChange={(event) => setSearch(event.target.value)}
+              onChange={handleSearchChange}
               placeholder="Search articles..."
               className="
                 w-full
@@ -354,17 +533,14 @@ const BlogGrid = () => {
               dark:text-slate-500
             "
           >
-            {filteredBlogs.length}{" "}
-            {filteredBlogs.length === 1 ? "article" : "articles"} found
+            {totalArticles}{" "}
+            {totalArticles === 1 ? "article" : "articles"} found
           </p>
 
           {(activeCategory !== "All" || search) && (
             <button
               type="button"
-              onClick={() => {
-                setActiveCategory("All");
-                setSearch("");
-              }}
+              onClick={clearFilters}
               className="
                 inline-flex
                 items-center
@@ -384,8 +560,86 @@ const BlogGrid = () => {
           )}
         </div>
 
+        {/* Loading state */}
+        {loading && (
+          <div className="mt-7 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {Array.from({ length: 6 }).map((_, index) => (
+              <div
+                key={index}
+                className="
+                  animate-pulse
+                  overflow-hidden
+                  rounded-3xl
+                  border
+                  border-slate-200
+                  bg-white
+                  dark:border-slate-800
+                  dark:bg-slate-900
+                "
+              >
+                <div className="h-56 bg-slate-200 dark:bg-slate-800" />
+                <div className="space-y-4 p-6">
+                  <div className="h-4 w-1/3 rounded bg-slate-200 dark:bg-slate-800" />
+                  <div className="h-6 w-full rounded bg-slate-200 dark:bg-slate-800" />
+                  <div className="h-4 w-2/3 rounded bg-slate-200 dark:bg-slate-800" />
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Error state */}
+        {!loading && error && (
+          <div
+            className="
+              mt-7
+              rounded-[30px]
+              border
+              border-red-200
+              bg-white
+              px-6
+              py-16
+              text-center
+              dark:border-red-500/20
+              dark:bg-slate-900
+            "
+          >
+            <h3 className="text-xl font-black text-slate-900 dark:text-white">
+              Could not load articles
+            </h3>
+
+            <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
+              {error}
+            </p>
+
+            <button
+              type="button"
+              onClick={() =>
+                setPagination((previous) => ({
+                  ...previous,
+                  page: previous.page,
+                }))
+              }
+              className="
+                mt-6
+                rounded-full
+                bg-emerald-600
+                px-6
+                py-3
+                text-sm
+                font-bold
+                text-white
+                transition
+                hover:bg-emerald-700
+              "
+            >
+              Retry
+            </button>
+          </div>
+        )}
+
         {/* Blog cards */}
-        {filteredBlogs.length > 0 ? (
+        {!loading && !error && formattedBlogs.length > 0 && (
           <div
             className="
               mt-7
@@ -395,14 +649,17 @@ const BlogGrid = () => {
               lg:grid-cols-3
             "
           >
-            {filteredBlogs.map((blog) => (
+            {formattedBlogs.map((blog) => (
               <BlogCard
                 key={blog.id || blog.slug}
                 blog={blog}
               />
             ))}
           </div>
-        ) : (
+        )}
+
+        {/* Empty state */}
+        {!loading && !error && formattedBlogs.length === 0 && (
           <div
             className="
               mt-7
@@ -462,6 +719,79 @@ const BlogGrid = () => {
               Try another keyword or select a different category to discover
               more insights.
             </p>
+          </div>
+        )}
+
+        {/* Backend pagination */}
+        {!loading && !error && totalPages > 1 && (
+          <div className="mt-12 flex items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={goToPreviousPage}
+              disabled={!pagination.has_previous_page}
+              className="
+                inline-flex
+                items-center
+                gap-2
+                rounded-full
+                border
+                border-slate-200
+                bg-white
+                px-5
+                py-3
+                text-sm
+                font-bold
+                text-slate-700
+                transition-all
+                hover:border-emerald-300
+                hover:text-emerald-700
+                disabled:cursor-not-allowed
+                disabled:opacity-40
+                dark:border-slate-700
+                dark:bg-slate-900
+                dark:text-slate-300
+                dark:hover:border-emerald-500/40
+              "
+            >
+              <ChevronLeft size={17} />
+              Previous
+            </button>
+
+            <span className="text-sm font-bold text-slate-600 dark:text-slate-400">
+              Page {pagination.page} of {totalPages}
+            </span>
+
+            <button
+              type="button"
+              onClick={goToNextPage}
+              disabled={!pagination.has_next_page}
+              className="
+                inline-flex
+                items-center
+                gap-2
+                rounded-full
+                border
+                border-slate-200
+                bg-white
+                px-5
+                py-3
+                text-sm
+                font-bold
+                text-slate-700
+                transition-all
+                hover:border-emerald-300
+                hover:text-emerald-700
+                disabled:cursor-not-allowed
+                disabled:opacity-40
+                dark:border-slate-700
+                dark:bg-slate-900
+                dark:text-slate-300
+                dark:hover:border-emerald-500/40
+              "
+            >
+              Next
+              <ChevronRight size={17} />
+            </button>
           </div>
         )}
       </div>

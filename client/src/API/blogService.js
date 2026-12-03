@@ -1,57 +1,40 @@
 import api from "./api.js";
 
-/**
- * Get all blog posts
- *
- * Supports:
- * - pagination
- * - search
- * - category filter
- * - tag filter
- */
+// Fetch published blog posts.
 export const getBlogPosts = async ({
   page = 1,
-  limit = 10,
+  limit = 9,
   search = "",
   category = "",
   tag = "",
 } = {}) => {
-  const response = await api.get("/blog/posts", {
+  const response = await api.get("/blog", {
     params: {
       page,
       limit,
-      search: search || undefined,
+      search: search.trim() || undefined,
       category: category || undefined,
       tag: tag || undefined,
     },
   });
 
-  return response.data;
+  return response.data.data;
 };
 
-/**
- * Get a single blog post by slug
- */
+// Fetch a single blog post by slug.
 export const getBlogPostBySlug = async (slug) => {
-  const response = await api.get(`/blog/posts/${slug}`);
-
-  return response.data;
+  const response = await api.get(`/blog/${encodeURIComponent(slug)}`);
+  return response.data.data.post;
 };
 
-/**
- * Get all blog categories
- */
+// Fetch all categories.
 export const getBlogCategories = async () => {
   const response = await api.get("/blog/categories");
-
-  return response.data;
+  return response.data.data.categories;
 };
 
-/**
- * Get all blog tags
- */
+// Fetch all tags.
 export const getBlogTags = async () => {
   const response = await api.get("/blog/tags");
-
-  return response.data;
+  return response.data.data.tags;
 };
